@@ -298,6 +298,24 @@ class html:
         
         return response
     
+    def redirect(part):
+        html = f"""
+        <!DOCTYPE html>
+        <html>
+        <head><meta http-equiv="refresh" content="0; url=/{part}"></head>
+        </html>
+        """
+        
+        response = (
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Type: text/html\r\n"
+            f"Content-Length: {len(html)}\r\n"
+            "Connection: close\r\n\r\n"
+            + html
+            )
+        
+        return response
+    
     def not_found_html():
         response = "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
         
@@ -387,19 +405,19 @@ class Settings:
                         
                         if "wifi_ssid" in info.keys():
                             WifiManager.set_network(info["wifi_ssid"], info["wifi_pass"])
-                            cls.s.sendall(html.wifi_html())
+                            cls.s.sendall(html.redirect("wifi"))
                         
                         if "old_ssid" in info.keys():
                             WifiManager.del_network(info["old_ssid"])
-                            cls.s.sendall(html.wifi_html())
+                            cls.s.sendall(html.redirect("wifi"))
                         
                         if "app_name" in info.keys():
                             AppManager.install_app(info["app_name"])
-                            cls.s.sendall(html.app_html())
+                            cls.s.sendall(html.redirect("apps"))
                         
                         if "old_app" in info.keys():
                             AppManager.delete_app(info["old_app"])
-                            cls.s.sendall(html.app_html())
+                            cls.s.sendall(html.redirect("apps"))
                     
                     elif "GET /favicon.ico" in response:
                         with open("favicon.ico", "rb") as f:
@@ -440,3 +458,4 @@ class Settings:
 
 def get_class():
     return(Settings)
+
