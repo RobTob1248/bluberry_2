@@ -93,12 +93,33 @@ else:
 sys.path.append("/apps")
 app_names = []
 apps = []
+notif_queue = []
+
+def get_version(app, directory):
+    path = directory + app + "_info.json"
+    with open(path, 'r') as file:
+        loads = json.loads(file.read())
+    
+    return loads["version"].split('.')
+
+def info(text):
+    notif_queue.append(["System", str(text)])
+
 with open("app_list.json", "r") as app_list:
     app_names = json.loads(app_list.read())
+    
+main_version = get_version("main", "/")
+
 for i in app_names:
-    app_name = i + "_" + "main"
-    app = __import__("/apps/" + app_name, [""])
-    apps.append(app.get_class())
+    app_version = get_version(i, "/apps/")
+    
+    if main_version[:2] == app_version[:2]:
+        app_name = i + "_" + "main"
+        app = __import__("/apps/" + app_name, [""])
+        apps.append(app.get_class())
+    
+    else:
+        info(f"{app} could not be loaded for it is outdated")
     
 with open("/apps/settings_id.txt", "r") as file:
     DEVICE_ID = file.read()
@@ -119,7 +140,6 @@ MSG_CONFIRM = "3"
 
 message_out_queue = []
 message_in_queue = {i.name: [] for i in apps}
-notif_queue = []
 pings = {}
 
 current_app = None
@@ -326,9 +346,6 @@ sx.setBlockingCallback(False, cb)
 
 def rand_id():
     return "".join([chr(random.randint(32, 127)) for _ in range(8)])
-
-def info(text):
-    notif_queue.append(["System", str(text)])
 
 def sleep():
     if current_app is not None: current_app.end()
