@@ -93,7 +93,7 @@ options = ["Send to:", "Text:"]
 
 
 class Messenger:
-    name = "Messenger"
+    name = "messenger"
     icon = FrameBuffer(bytearray(30*30*2), 30, 30, RGB565)
     icon.rect(0, 0, 30, 30, color(255, 255, 2555))
     icon.fill_rect(1, 1, 28, 28, color(255, 0, 0))
@@ -166,9 +166,3 @@ class Messenger:
 
 def get_class():
     return Messenger
-
-
-
-
-
-
