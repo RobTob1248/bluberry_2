@@ -119,7 +119,7 @@ for i in app_names:
         apps.append(app.get_class())
     
     else:
-        info(f"{app} could not be loaded for it is outdated")
+        info(f"{i} could not be loaded for it is outdated")
     
 with open("/apps/settings_id.txt", "r") as file:
     DEVICE_ID = file.read()
