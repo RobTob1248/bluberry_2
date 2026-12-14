@@ -358,7 +358,7 @@ http_chars = {
 
 
 class Settings:
-    name = "Settings"
+    name = "settings"
     icon = FrameBuffer(bytearray(30*30*2), 30, 30, RGB565)
     icon.rect(0, 0, 30, 30, TFT.WHITE)
     icon.fill_rect(1, 1, 28, 28, color(0, 255, 0))
@@ -457,5 +457,5 @@ class Settings:
 
 
 def get_class():
-    return(Settings)
+    return Settings
 
