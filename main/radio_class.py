@@ -215,6 +215,27 @@ class AppButton:
         
         return self.pressed
 
+class AppButton2:
+    def __init__(self):
+        self.pressed = False
+        self.dont_skip = False
+        self.last_pressed = False
+    
+    def update(self, pressed):
+        if self.last_pressed:
+            self.pressed = False
+            self.last_pressed = False
+        
+        elif pressed and not self.dont_skip:
+            self.dont_skip = True
+            self.pressed = True
+            self.last_pressed = True
+        
+        elif not pressed and self.dont_skip:
+            self.dont_skip = False
+        
+        return self.pressed
+
 class AppButtons:
     def __init__(self, buttons):
         self.pressed_keys = buttons[0]
@@ -226,4 +247,5 @@ class AppReturn:
         self.fb = fb
         self.messages = messages
         self.buzz = buzz
+
 
