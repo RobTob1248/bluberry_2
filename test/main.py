@@ -5,8 +5,8 @@ import json
 
 showed = False
 
-class test:
-    name = "Test"
+class Test:
+    name = "test"
     icon = FrameBuffer(bytearray(30*30*2), 30, 30, RGB565)
     icon.rect(0, 0, 30, 30, TFT.WHITE)
     icon.fill_rect(1, 1, 28, 28, TFT.RED)
@@ -38,4 +38,4 @@ class test:
 
 
 def get_class():
-    return(test)
+    return Test
