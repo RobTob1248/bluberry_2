@@ -242,6 +242,7 @@ def cb(events):
         
         if events & SX1262.RX_DONE:
             msg, err = sx.recv()
+            print(msg)
             try:
                 message_in = bytes_message(msg)
             except:
@@ -362,7 +363,7 @@ def get_aio():
     return new_json
 
 def post_aio(sender, receiver, text, ident):
-    value = sender + receiver + ident + text
+    value = sender + ident + receiver + text
     response = urq.post("https://io.adafruit.com/api/v2/Robert22G/feeds/messages/data", headers = {"X-AIO-KEY": AIO_KEY}, json = {"value": value})
     response.close()
 
@@ -370,7 +371,7 @@ def delete_aio(ident):
     response = urq.delete(f"https://io.adafruit.com/api/v2/Robert22G/feeds/messages/data/{ident}", headers = {"X-AIO-KEY": AIO_KEY})
     response.close()
 
-print("Initializaation complete")
+print("Initialization complete")
 
 def front_end():
 #     try:
@@ -573,6 +574,7 @@ while True:
         if e is not KeyboardInterrupt:
             sys.print_exception(e)
             sleep()
+
 
 
 
