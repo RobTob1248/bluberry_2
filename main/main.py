@@ -132,7 +132,7 @@ APP_ORIGIN_CORDS = [(9, 18), (48, 18), (87, 18),
                     (9, 94), (48, 94), (87, 94),
                              (48, 132)]
 
-RICK_MODE = False
+RICK_MODE = True
 MSG_DIRECT = "0"
 MSG_INTERNET = "1"
 MSG_PING = "2"
@@ -165,6 +165,8 @@ def connect_wifi():
                     pass
                 print("Connected to:", i)
                 break
+                
+                new_time()
     
     return wlan.isconnected()
 
@@ -568,9 +570,6 @@ def back_end():
 
 while True:
     try:
-        if specials["power"].value() == 0:
-            sleep()
-        
         front_end()
         back_end()
         
