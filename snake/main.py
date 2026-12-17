@@ -130,12 +130,12 @@ class Snake:
                     current_dir = new_dir
                     start_time = time.ticks_ms()
                 
-                    if check_hit():
-                        playing = False
-                        cls.begin()
-                        print_fb(f"Score: {score}", 11, fb)
-                        show(fb)
-                        return AppReturn(fb, [], (0, 200))
+    #                 if check_hit():
+    #                     playing = False
+    #                     cls.begin()
+    #                     print_fb(f"Score: {score}", 11, fb)
+    #                     show(fb)
+    #                     return AppReturn(fb, [], (0, 200))
                     
                     if check_eat():
                         eat([x + y for x, y in zip(snake[-1], current_dir)])
@@ -143,17 +143,24 @@ class Snake:
                     
                     else:
                         move([x + y for x, y in zip(snake[-1], current_dir)])
+                    
+                    if check_hit():
+                        playing = False
+                        cls.begin()
+                        print_fb(f"Score: {score}", 11, fb)
+                        show(fb)
+                        return AppReturn(fb, [], (0, 200))
                 
             
             if time.ticks_diff(time.ticks_ms(), start_time) / 1000 >= INTERVAL:
                 start_time = time.ticks_ms()
                 
-                if check_hit():
-                    playing = False
-                    cls.begin()
-                    print_fb(f"Score: {score}", 11, fb)
-                    show(fb)
-                    return AppReturn(fb, [], (0, 200))
+#                 if check_hit():
+#                     playing = False
+#                     cls.begin()
+#                     print_fb(f"Score: {score}", 11, fb)
+#                     show(fb)
+#                     return AppReturn(fb, [], (0, 200))
                 
                 if check_eat():
                     eat([x + y for x, y in zip(snake[-1], current_dir)])
@@ -161,6 +168,13 @@ class Snake:
                 
                 else:
                     move([x + y for x, y in zip(snake[-1], current_dir)])
+                
+                if check_hit():
+                    playing = False
+                    cls.begin()
+                    print_fb(f"Score: {score}", 11, fb)
+                    show(fb)
+                    return AppReturn(fb, [], (0, 200))
         
         print_fb(f"Score: {score}", 11, fb)
         show(fb)
